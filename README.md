@@ -20,6 +20,10 @@
   <a href="https://drive.google.com/file/d/1lCXme23zL50PrehgWtcn2wvx_QKc_ObN/view?usp=sharing">
     <img src="https://img.shields.io/badge/r%C3%A9sum%C3%A9-FFB7D5?style=flat&logo=googledrive&logoColor=2D182B" alt="Resume"/>
   </a>
+  &nbsp;
+  <a href="https://shivangi-dubey-portfolio.netlify.app/">
+    <img src="https://img.shields.io/badge/portfolio-C9A4E2?style=flat&logo=netlify&logoColor=2D182B" alt="Portfolio"/>
+  </a>
 </p>
 
 <br/>
@@ -131,6 +135,6 @@ A few topics I'm currently exploring through reading, side experiments, and prot
 <br/>
 
 <sub>Feel free to reach out to chat about AI, cloud systems, or exoplanets.</sub><br/>
-<sub><a href="https://www.linkedin.com/in/shivangi-dubey-1783511a6">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:shivangi.d2904@gmail.com">shivangi.d2904@gmail.com</a></sub>
+<sub><a href="https://www.linkedin.com/in/shivangi-dubey-1783511a6">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:shivangi.d2904@gmail.com">shivangi.d2904@gmail.com</a> &nbsp;·&nbsp; <a href="https://shivangi-dubey-portfolio.netlify.app/">Portfolio</a></sub>
 
 </div>
