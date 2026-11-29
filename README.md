@@ -26,7 +26,7 @@
   </a>
 </p>
 
-<br/>
+<img src="./assets/bunny-stars.svg" alt="Cute waving bunny under shooting stars" width="100%" />
 
 </div>
 
