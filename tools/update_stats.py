@@ -20,7 +20,7 @@ LOGIN = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("GITHUB_REPOSITORY_
 OUT = Path(__file__).resolve().parents[1] / "assets" / "stats"
 TYPE = json.loads(Path(__file__).with_name("lettering.json").read_text(encoding="utf-8"))
 INK = "#F4F1F6"
-LEVELS = ["#2A2150", "#48377F", "#6249A6", "#7F60C6", "#A585E4"]
+LEVELS = ["#241C48", "#48377F", "#6249A6", "#7F60C6", "#B596F0"]
 
 
 # ------------------------------------------------------------------ data
@@ -104,20 +104,19 @@ def picture(d, mobile):
     year_total = sum(sq)
     cx, cy, drop = f["ring"]
     put = {"stars": number(cx, cy, d["stars"], f["serif"], "middle")[0] + at(cx, cy + drop, f["star" if d["stars"] == 1 else "stars"])}
-    nx, ys = f["nums"]
-    for key, y in zip(("repos", "followers", "following"), ys):
-        put[key] = number(nx, y, d[key], f["sans"], "end")[0]
+    for key, x, y in zip(("repos", "followers", "following"), *f["nums"]):
+        put[key] = number(x, y, d[key], f["sans"], "middle")[0]
     x, y = f["total"]
     txt, w = number(x, y, year_total, f["line"], "start" if f["words"] else "end")
     put["total"] = txt + (at(x + w + f["gap"], y, f["words"]) if f["words"] else "")
-    gx, gy, sx, sy, size = f["grid"]
+    gx, gy, sx, sy, wide, tall = f["grid"]
     busy = sorted(c for c in sq if c)
     cells = ""
     for i, c in enumerate(sq):
         lv = 0 if not c else 1 + sum(c > busy[int(len(busy) * q)] for q in (.25, .5, .8)) if busy else 0
-        cells += f'<rect x="{gx + i // 4 * sx:.1f}" y="{gy + i % 4 * sy:.1f}" width="{size}" height="{size}" rx="{size * .16:.1f}" fill="{LEVELS[lv]}"/>'
+        cells += f'<rect x="{gx + i // 4 * sx:.1f}" y="{gy + i % 4 * sy:.1f}" width="{wide}" height="{tall}" rx="4" fill="{LEVELS[lv]}"/>'
     put["cells"] = cells
-    right = gx + 20 * sx + size
+    right = gx + 20 * sx + wide
     put["months"] = ""
     for i, m in enumerate(("Jan", "Apr", "Jul", "Oct", "Dec")) if f["months"] else ():
         g, w = f["months"][m]
