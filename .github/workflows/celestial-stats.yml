@@ -1,0 +1,29 @@
+name: Refresh celestial stats
+
+on:
+  schedule:
+    - cron: "17 2 * * *"      # daily, 07:47 IST
+  workflow_dispatch:           # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write              # lets the built-in token commit the redrawn cards
+
+concurrency: celestial-stats
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Redraw cards from GitHub data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # created by GitHub for each run; nothing to set up
+        run: python3 tools/update_stats.py "${{ github.repository_owner }}"
+      - name: Commit if anything changed
+        run: |
+          git add assets/stats
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh celestial stats"
+          git push
